@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ágape Creativo | Regalos y Ropa Personalizada en Caracas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FAF7F2',
+                        sand: '#F0EAE1',
+                        terracotta: '#C87D65',
+                        'terracotta-dark': '#B36850',
+                        sage: '#8A9A86',
+                        'sage-light': '#DCE3DA',
+                        charcoal: '#2C2A29',
+                        'charcoal-light': '#5A5653',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados suaves */
+        body {
+            background-color: #FAF7F2;
+            color: #2C2A29;
+        }
+        .glass-nav {
+            background: rgba(250, 247, 242, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-charcoal bg-cream selection:bg-terracotta/20 selection:text-charcoal">
+
+    <!-- 1. Barra de Navegación Fija -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-sand transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Tipográfico -->
+                <a href="#inicio" class="flex flex-col leading-none group">
+                    <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-charcoal group-hover:text-terracotta transition-colors">
+                        Ágape <span class="font-normal italic text-terracotta">Creativo</span>
+                    </span>
+                    <span class="text-[10px] uppercase tracking-[0.25em] text-charcoal-light mt-1">Caracas • DTF & Sublimación</span>
+                </a>
+
+                <!-- Enlaces Escritorio -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="text-sm font-medium text-charcoal-light hover:text-terracotta transition-colors">Inicio</a>
+                    <a href="#productos" class="text-sm font-medium text-charcoal-light hover:text-terracotta transition-colors">Productos</a>
+                    <a href="#como-pedir" class="text-sm font-medium text-charcoal-light hover:text-terracotta transition-colors">Cómo pedir</a>
+                    <a href="#nosotros" class="text-sm font-medium text-charcoal-light hover:text-terracotta transition-colors">Nosotros</a>
+                    <a href="#contacto" class="text-sm font-medium text-charcoal-light hover:text-terracotta transition-colors">Contacto</a>
+                </nav>
+
+                <!-- Botones Acción -->
+                <div class="flex items-center space-x-3">
+                    <!-- Botón Lista de Cotización (Carrito) -->
+                    <button id="open-cart-btn" class="relative p-2.5 rounded-full bg-white border border-sand hover:border-terracotta text-charcoal transition-all shadow-sm flex items-center space-x-2" aria-label="Abrir lista de cotización">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="cart-badge" class="hidden absolute -top-1 -right-1 w-5 h-5 bg-terracotta text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow-sm">0</span>
+                    </button>
+
+                    <!-- Botón Menú Móvil -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-full bg-white border border-sand text-charcoal hover:border-terracotta transition-all" aria-label="Abrir menú">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-sand px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-sand transition-colors">Inicio</a>
+            <a href="#productos" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-sand transition-colors">Productos</a>
+            <a href="#como-pedir" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-sand transition-colors">Cómo pedir</a>
+            <a href="#nosotros" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-sand transition-colors">Nosotros</a>
+            <a href="#contacto" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-sand transition-colors">Contacto</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section -->
+        <section id="inicio" class="pt-32 pb-20 lg:pt-40 lg:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Texto Principal -->
+                <div class="lg:col-span-6 space-y-8 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-sage-light text-charcoal text-xs font-semibold uppercase tracking-wider">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sage"></i>
+                        <span>Hecho con amor en Caracas, Venezuela</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-charcoal">
+                        Convertimos tus ideas en <span class="italic text-terracotta">detalles únicos</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-charcoal-light max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Diseñamos y personalizamos franelas, tazas, tote bags y llaveros con estampado <strong>DTF</strong> y <strong>sublimación</strong> de alta calidad. Regalos memorables y merch para tu marca con entregas personales y envíos.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#productos" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-charcoal text-white font-medium text-sm hover:bg-terracotta transition-all shadow-md hover:shadow-lg flex items-center justify-center space-x-2">
+                            <span>Ver catálogo</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://wa.me/584120000000?text=Hola%20%C3%81gape%20Creativo!%20Me%20gustar%C3%ADa%20cotizar%20un%20pedido%20personalizado." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white border border-sand text-charcoal font-medium text-sm hover:border-sage hover:bg-sage-light/40 transition-all shadow-sm flex items-center justify-center space-x-2">
+                            <i data-lucide="message-circle" class="w-4 h-4 text-sage"></i>
+                            <span>Cotizar por WhatsApp</span>
+                        </a>
+                    </div>
+
+                    <!-- Mini indicadores de confianza -->
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-sand/80 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-xl font-bold text-charcoal">DTF</p>
+                            <p class="text-xs text-charcoal-light">Colores vibrantes</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl font-bold text-charcoal">100%</p>
+                            <p class="text-xs text-charcoal-light">Personalizable</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl font-bold text-charcoal">CCS</p>
+                            <p class="text-xs text-charcoal-light">Entregas y envíos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Composición Visual Creativa -->
+                <div class="lg:col-span-6 relative">
+                    <div class="grid grid-cols-2 gap-4 sm:gap-6">
+                        <div class="space-y-4 sm:space-y-6 mt-8">
+                            <div class="rounded-3xl overflow-hidden shadow-lg bg-white p-2 border border-sand">
+                                <img src="https://placehold.co/500x600/F0EAE1/2C2A29?text=Franela+DTF" alt="Franelas personalizadas en DTF" class="w-full h-56 sm:h-72 object-cover rounded-2xl" onerror="this.src='https://placehold.co/500x600/F0EAE1/2C2A29?text=Agape+Creativo'">
+                            </div>
+                            <div class="rounded-3xl bg-sage text-white p-5 sm:p-6 shadow-md">
+                                <i data-lucide="heart" class="w-6 h-6 mb-2 text-sage-light"></i>
+                                <p class="font-serif text-lg font-medium">Detalles que perduran</p>
+                                <p class="text-xs text-sage-light/90 mt-1">Acabados duraderos resistentes a lavadas.</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4 sm:space-y-6">
+                            <div class="rounded-3xl bg-terracotta text-white p-5 sm:p-6 shadow-md">
+                                <i data-lucide="palette" class="w-6 h-6 mb-2 text-cream"></i>
+                                <p class="font-serif text-lg font-medium">Sublimación Pro</p>
+                                <p class="text-xs text-cream/90 mt-1">Tazas y recuerdos con nitidez fotográfica.</p>
+                            </div>
+                            <div class="rounded-3xl overflow-hidden shadow-lg bg-white p-2 border border-sand">
+                                <img src="https://placehold.co/500x600/DCE3DA/2C2A29?text=Tazas+%26+Tote+Bags" alt="Tazas y tote bags personalizadas" class="w-full h-56 sm:h-72 object-cover rounded-2xl" onerror="this.src='https://placehold.co/500x600/DCE3DA/2C2A29?text=Agape+Creativo'">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Catálogo de Productos Interactivo -->
+        <section id="productos" class="py-20 bg-white border-y border-sand">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">Nuestro Catálogo</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2">Productos destacados</h2>
+                    <p class="text-charcoal-light mt-3 text-sm sm:text-base">Elige tu base favorita, personalízala con tu diseño, frase o logo, y agrégala a tu lista de cotización.</p>
+                </div>
+
+                <!-- Filtros por Categoría -->
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12" id="filter-buttons">
+                    <button data-filter="all" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-charcoal text-white shadow-sm transition-all">Todos</button>
+                    <button data-filter="franelas" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-cream text-charcoal-light hover:bg-sand transition-all">Franelas</button>
+                    <button data-filter="tazas" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-cream text-charcoal-light hover:bg-sand transition-all">Tazas</button>
+                    <button data-filter="totebags" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-cream text-charcoal-light hover:bg-sand transition-all">Tote Bags</button>
+                    <button data-filter="llaveros" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-cream text-charcoal-light hover:bg-sand transition-all">Llaveros</button>
+                </div>
+
+                <!-- Grid de Productos -->
+                <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                    <!-- Renderizado dinámicamente con JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Sección "Cómo Funciona" -->
+        <section id="como-pedir" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-sage">Proceso Simple</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2">Cómo hacer tu pedido</h2>
+                <p class="text-charcoal-light mt-3 text-sm sm:text-base">En solo tres sencillos pasos tendrás tu regalo o pedido corporativo listo en tus manos.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Paso 1 -->
+                <div class="bg-white rounded-3xl p-8 border border-sand shadow-sm relative overflow-hidden group hover:border-terracotta/50 transition-all">
+                    <span class="font-serif text-6xl font-bold text-sand/80 absolute top-4 right-6 select-none group-hover:text-terracotta/15 transition-colors">01</span>
+                    <div class="w-14 h-14 rounded-2xl bg-cream border border-sand flex items-center justify-center mb-6 text-terracotta">
+                        <i data-lucide="send" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal mb-3">Envíanos tu idea o diseño</h3>
+                    <p class="text-sm text-charcoal-light leading-relaxed">
+                        Cuéntanos qué producto deseas personalizar, la cantidad, tallas y envíanos tu imagen, logo o frase por WhatsApp.
+                    </p>
+                </div>
+
+                <!-- Paso 2 -->
+                <div class="bg-white rounded-3xl p-8 border border-sand shadow-sm relative overflow-hidden group hover:border-sage/50 transition-all">
+                    <span class="font-serif text-6xl font-bold text-sand/80 absolute top-4 right-6 select-none group-hover:text-sage/20 transition-colors">02</span>
+                    <div class="w-14 h-14 rounded-2xl bg-cream border border-sand flex items-center justify-center mb-6 text-sage">
+                        <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal mb-3">Aprobamos la muestra digital</h3>
+                    <p class="text-sm text-charcoal-light leading-relaxed">
+                        Preparamos una vista previa digital (mockup) de cómo quedará tu artículo para asegurarnos de que cada detalle te encante.
+                    </p>
+                </div>
+
+                <!-- Paso 3 -->
+                <div class="bg-white rounded-3xl p-8 border border-sand shadow-sm relative overflow-hidden group hover:border-terracotta/50 transition-all">
+                    <span class="font-serif text-6xl font-bold text-sand/80 absolute top-4 right-6 select-none group-hover:text-terracotta/15 transition-colors">03</span>
+                    <div class="w-14 h-14 rounded-2xl bg-cream border border-sand flex items-center justify-center mb-6 text-terracotta">
+                        <i data-lucide="package-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal mb-3">Estampamos y entregamos</h3>
+                    <p class="text-sm text-charcoal-light leading-relaxed">
+                        Realizamos el estampado DTF o sublimación con máxima calidad. Coordinamos entrega personal en Caracas o envío nacional.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Sección "Nuestro Equipo" -->
+        <section id="nosotros" class="py-20 bg-sand/50 border-t border-sand">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">Sobre Nosotros</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">
+                            El corazón detrás de <span class="italic text-terracotta">Ágape Creativo</span>
+                        </h2>
+                        <p class="text-charcoal-light text-sm sm:text-base leading-relaxed">
+                            Somos un equipo apasionado de Caracas unido por la creatividad y el amor a los pequeños detalles. Creemos que un regalo personalizado cuenta una historia y crea recuerdos inolvidables.
+                        </p>
+                        <div class="inline-flex items-center space-x-2 text-sm font-medium text-charcoal bg-white px-4 py-2.5 rounded-2xl border border-sand shadow-sm">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-terracotta"></i>
+                            <span>Caracas, Venezuela</span>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Andrea -->
+                        <div class="bg-white rounded-3xl p-6 border border-sand shadow-sm flex items-center space-x-4 hover:shadow-md transition-shadow">
+                            <div class="w-16 h-16 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center font-serif text-2xl font-bold shrink-0">
+                                A
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-lg font-bold text-charcoal">Andrea</h3>
+                                <p class="text-xs font-medium text-terracotta uppercase tracking-wider mt-0.5">Diseño & Creatividad</p>
+                                <p class="text-xs text-charcoal-light mt-1">Da forma a tus ideas y cuida cada detalle visual.</p>
+                            </div>
+                        </div>
+
+                        <!-- Alejandro -->
+                        <div class="bg-white rounded-3xl p-6 border border-sand shadow-sm flex items-center space-x-4 hover:shadow-md transition-shadow">
+                            <div class="w-16 h-16 rounded-2xl bg-sage-light text-sage flex items-center justify-center font-serif text-2xl font-bold shrink-0">
+                                A
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-lg font-bold text-charcoal">Alejandro</h3>
+                                <p class="text-xs font-medium text-sage uppercase tracking-wider mt-0.5">Producción & DTF</p>
+                                <p class="text-xs text-charcoal-light mt-1">Garantiza estampados nítidos, vibrantes y duraderos.</p>
+                            </div>
+                        </div>
+
+                        <!-- Anderson -->
+                        <div class="bg-white rounded-3xl p-6 border border-sand shadow-sm flex items-center space-x-4 hover:shadow-md transition-shadow">
+                            <div class="w-16 h-16 rounded-2xl bg-sage-light text-sage flex items-center justify-center font-serif text-2xl font-bold shrink-0">
+                                A
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-lg font-bold text-charcoal">Anderson</h3>
+                                <p class="text-xs font-medium text-sage uppercase tracking-wider mt-0.5">Operaciones & Entregas</p>
+                                <p class="text-xs text-charcoal-light mt-1">Coordina la logística para que tu pedido llegue a tiempo.</p>
+                            </div>
+                        </div>
+
+                        <!-- Ange -->
+                        <div class="bg-white rounded-3xl p-6 border border-sand shadow-sm flex items-center space-x-4 hover:shadow-md transition-shadow">
+                            <div class="w-16 h-16 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center font-serif text-2xl font-bold shrink-0">
+                                A
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-lg font-bold text-charcoal">Ange</h3>
+                                <p class="text-xs font-medium text-terracotta uppercase tracking-wider mt-0.5">Atención & Pedidos</p>
+                                <p class="text-xs text-charcoal-light mt-1">Te acompaña en todo momento para crear el regalo ideal.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Sección de Contacto -->
+        <section id="contacto" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="bg-white rounded-[2.5rem] border border-sand shadow-sm overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-2">
+                    <!-- Info de Contacto -->
+                    <div class="p-8 sm:p-12 lg:p-16 bg-charcoal text-cream flex flex-col justify-between space-y-10">
+                        <div class="space-y-4">
+                            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">Contáctanos</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-bold">¿Tienes un proyecto o regalo en mente?</h2>
+                            <p class="text-sm text-sand/80 leading-relaxed max-w-md">
+                                Escríbenos para pedidos individuales, recuerdos de eventos o mercancía personalizada para tu empresa o emprendimiento en Caracas.
+                            </p>
+                        </div>
+
+                        <div class="space-y-5">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-terracotta">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-sand/70">Ubicación</p>
+                                    <p class="text-sm font-medium">Caracas, Venezuela (Entregas personales y envíos)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-sage-light">
+                                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-sand/70">Instagram</p>
+                                    <p class="text-sm font-medium">@agapecreativo.ve</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-terracotta">
+                                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-sand/70">WhatsApp Directo</p>
+                                    <p class="text-sm font-medium">+58 412 000 0000</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulario Rápido de Consulta -->
+                    <div class="p-8 sm:p-12 lg:p-16">
+                        <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">Consulta rápida</h3>
+                        <p class="text-sm text-charcoal-light mb-8">Déjanos tu mensaje y te redirigiremos a WhatsApp con los detalles.</p>
+
+                        <form id="contact-form" class="space-y-5">
+                            <div>
+                                <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-light mb-2">Tu Nombre</label>
+                                <input type="text" id="name" required placeholder="Ej: María Pérez" class="w-full px-4 py-3.5 rounded-2xl bg-cream border border-sand focus:border-terracotta focus:outline-none text-sm transition-colors">
+                            </div>
+                            <div>
+                                <label for="product-interest" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-light mb-2">Producto de interés</label>
+                                <select id="product-interest" class="w-full px-4 py-3.5 rounded-2xl bg-cream border border-sand focus:border-terracotta focus:outline-none text-sm transition-colors">
+                                    <option value="Franelas DTF">Franelas de algodón (DTF)</option>
+                                    <option value="Tazas Sublimadas">Tazas personalizadas (Sublimación)</option>
+                                    <option value="Tote Bags">Tote Bags ecológicas</option>
+                                    <option value="Llaveros">Llaveros personalizados</option>
+                                    <option value="Varios / Evento">Varios / Pedido para evento</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-light mb-2">Cuéntanos tu idea</label>
+                                <textarea id="message" rows="3" required placeholder="Cantidad aproximada, fecha deseada, colores..." class="w-full px-4 py-3.5 rounded-2xl bg-cream border border-sand focus:border-terracotta focus:outline-none text-sm transition-colors resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-4 rounded-2xl bg-terracotta text-white font-medium text-sm hover:bg-terracotta-dark transition-all shadow-md flex items-center justify-center space-x-2">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Enviar consulta por WhatsApp</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="border-t border-sand bg-cream py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <p class="font-serif text-xl font-bold text-charcoal">Ágape <span class="italic text-terracotta font-normal">Creativo</span></p>
+                <p class="text-xs text-charcoal-light mt-1">© 2026 Ágape Creativo • Caracas, Venezuela. Todos los derechos reservados.</p>
+            </div>
+            <div class="flex items-center space-x-6 text-sm text-charcoal-light">
+                <a href="#inicio" class="hover:text-terracotta transition-colors">Inicio</a>
+                <a href="#productos" class="hover:text-terracotta transition-colors">Productos</a>
+                <a href="#como-pedir" class="hover:text-terracotta transition-colors">Cómo pedir</a>
+                <a href="#nosotros" class="hover:text-terracotta transition-colors">Equipo</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Vista Rápida / Detalle de Producto -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-sand fade-in relative">
+            <button id="close-product-modal" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 text-charcoal hover:bg-cream border border-sand flex items-center justify-center transition-all" aria-label="Cerrar detalle">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="product-modal-content" class="grid grid-cols-1 sm:grid-cols-2">
+                <!-- Contenido inyectado con JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Carrito / Lista de Cotización Deslizable (Sidebar Modal) -->
+    <div id="cart-overlay" class="fixed inset-0 z-50 hidden bg-charcoal/40 backdrop-blur-sm transition-opacity"></div>
+    <aside id="cart-sidebar" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l border-sand">
+        <!-- Header Sidebar -->
+        <div class="px-6 py-5 border-b border-sand bg-white flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <i data-lucide="clipboard-list" class="w-5 h-5 text-terracotta"></i>
+                <h2 class="font-serif text-xl font-bold text-charcoal">Tu lista de cotización</h2>
+            </div>
+            <button id="close-cart-btn" class="p-2 rounded-full hover:bg-cream text-charcoal-light hover:text-charcoal transition-colors" aria-label="Cerrar lista">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Lista de Productos -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Renderizado dinámicamente -->
+        </div>
+
+        <!-- Notas de Personalización & Footer -->
+        <div class="p-6 bg-white border-t border-sand space-y-4">
+            <div>
+                <label for="cart-notes" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-light mb-2">Notas de personalización</label>
+                <textarea id="cart-notes" rows="2" placeholder="Ej: Tallas (M, L), color de franela, fecha de entrega..." class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-sand focus:border-terracotta focus:outline-none text-xs resize-none"></textarea>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+                <span class="text-charcoal-light">Total estimado (Ref.)</span>
+                <span id="cart-total" class="font-serif text-xl font-bold text-charcoal">$0.00</span>
+            </div>
+            <p class="text-[11px] text-charcoal-light">* Los precios finales se confirman por WhatsApp según diseño y cantidad.</p>
+            <button id="send-whatsapp-cart" class="w-full py-4 rounded-2xl bg-sage text-white font-medium text-sm hover:bg-charcoal transition-all shadow-md flex items-center justify-center space-x-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Enviar resumen por WhatsApp</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-charcoal text-white text-sm font-medium shadow-xl items-center space-x-2 fade-in">
+        <i data-lucide="check" class="w-4 h-4 text-sage-light"></i>
+        <span id="toast-message">Producto agregado a tu lista</span>
+    </div>
+
+    <script>
+        // Inicializar iconos Lucide
+        lucide.createIcons();
+
+        // Datos del Catálogo
+        const products = [
+            {
+                id: 'franela-dtf',
+                name: 'Franela de Algodón DTF',
+                category: 'franelas',
+                categoryLabel: 'Franelas',
+                price: 15,
+                badge: 'Más pedido',
+                description: 'Franela 100% algodón de excelente caída con estampado DTF (Direct-to-Film) de colores vibrantes, tacto suave y alta durabilidad ante las lavadas.',
+                details: ['Tallas S, M, L y XL', 'Colores: Blanco, Negro, Beige', 'Estampado frente y/o espalda'],
+                image: 'https://placehold.co/600x600/F0EAE1/2C2A29?text=Franela+DTF',
+                technique: 'Estampado DTF'
+            },
+            {
+                id: 'taza-sublimada',
+                name: 'Taza Personalizada',
+                category: 'tazas',
+                categoryLabel: 'Tazas',
+                price: 8,
+                badge: 'Ideal regalo',
+                description: 'Taza de cerámica de 11 oz sublimada con tu diseño, fotografía, frase o logo empresarial. Acabado brillante y nítido.',
+                details: ['Capacidad 11 oz', 'Cerámica AAA importada', 'Apta para microondas'],
+                image: 'https://placehold.co/600x600/DCE3DA/2C2A29?text=Taza+Personalizada',
+                technique: 'Sublimación'
+            },
+            {
+                id: 'tote-bag',
+                name: 'Tote Bag Ecológica',
+                category: 'totebags',
+                categoryLabel: 'Tote Bags',
+                price: 10,
+                badge: 'Eco-friendly',
+                description: 'Bolsa de tela ecológica reutilizable, perfecta para el día a día, regalos especiales o merchandising de tu marca.',
+                details: ['Tela resistente color crudo', 'Asas largas cómodas', 'Estampado DTF o sublimación'],
+                image: 'https://placehold.co/600x600/FAF7F2/2C2A29?text=Tote+Bag',
+                technique: 'DTF / Sublimación'
+            },
+            {
+                id: 'llavero-pers',
+                name: 'Llavero Personalizado',
+                category: 'llaveros',
+                categoryLabel: 'Llaveros',
+                price: 4,
+                badge: 'Recuerdos',
+                description: 'Llaveros personalizados ideales para recuerdos de eventos, bautizos, cumpleaños, detalles en pareja o promoción de marcas.',
+                details: ['Acabado brillante', 'Doble cara opcional', 'Precios especiales al mayor'],
+                image: 'https://placehold.co/600x600/EEDAD2/2C2A29?text=Llavero+Personalizado',
+                technique: 'Sublimación'
+            }
+        ];
+
+        // Estado del carrito
+        let cart = [];
+
+        // Referencias DOM
+        const productsGrid = document.getElementById('products-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartBadge = document.getElementById('cart-badge');
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const cartTotalEl = document.getElementById('cart-total');
+        const productModal = document.getElementById('product-modal');
+        const productModalContent = document.getElementById('product-modal-content');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+
+        // Renderizar productos
+        function renderProducts(filter = 'all') {
+            productsGrid.innerHTML = '';
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'bg-cream rounded-3xl border border-sand overflow-hidden flex flex-col group hover:shadow-lg transition-all duration-300 fade-in';
+                card.innerHTML = `
+                    <div class="relative overflow-hidden bg-sand/50 cursor-pointer" onclick="openProductModal('${product.id}')">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x600/F0EAE1/2C2A29?text=Agape+Creativo'">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-semibold text-charcoal shadow-sm">
+                            ${product.badge}
+                        </span>
+                        <button class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-white/95 text-xs font-medium text-charcoal shadow-sm opacity-95 group-hover:bg-charcoal group-hover:text-white transition-colors flex items-center space-x-1">
+                            <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                            <span>Detalle</span>
+                        </button>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-[11px] uppercase tracking-wider font-semibold text-terracotta">${product.technique}</span>
+                        <h3 class="font-serif text-lg font-bold text-charcoal mt-1">${product.name}</h3>
+                        <p class="text-xs text-charcoal-light mt-2 line-clamp-2 flex-1">${product.description}</p>
+                        <div class="mt-5 pt-4 border-t border-sand flex items-center justify-between">
+                            <div>
+                                <span class="text-[10px] text-charcoal-light block">Ref. desde</span>
+                                <span class="font-serif text-lg font-bold text-charcoal">$${product.price.toFixed(2)}</span>
+                            </div>
+                            <button onclick="addToCart('${product.id}')" class="px-4 py-2.5 rounded-2xl bg-charcoal text-white text-xs font-medium hover:bg-terracotta transition-all flex items-center space-x-1.5 shadow-sm">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                <span>Agregar</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                productsGrid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // Filtros
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-charcoal', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-cream', 'text-charcoal-light');
+                });
+                btn.classList.remove('bg-cream', 'text-charcoal-light');
+                btn.classList.add('bg-charcoal', 'text-white', 'shadow-sm');
+                renderProducts(btn.dataset.filter);
+            });
+        });
+
+        // Modal de detalle de producto
+        function openProductModal(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            productModalContent.innerHTML = `
+                <div class="bg-sand/40 h-64 sm:h-auto">
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x600/F0EAE1/2C2A29?text=Agape+Creativo'">
+                </div>
+                <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-sage-light text-charcoal text-[11px] font-semibold uppercase tracking-wider mb-3">${product.technique}</span>
+                        <h3 class="font-serif text-2xl font-bold text-charcoal">${product.name}</h3>
+                        <p class="font-serif text-2xl font-bold text-terracotta mt-2">$${product.price.toFixed(2)} <span class="text-xs font-sans font-normal text-charcoal-light">ref. c/u</span></p>
+                        <p class="text-sm text-charcoal-light mt-4 leading-relaxed">${product.description}</p>
+                        <ul class="mt-4 space-y-2">
+                            ${product.details.map(d => `
+                                <li class="flex items-center space-x-2 text-xs text-charcoal">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-sage"></i>
+                                    <span>${d}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    <button onclick="addToCart('${product.id}'); closeProductModal();" class="w-full py-3.5 rounded-2xl bg-charcoal text-white font-medium text-sm hover:bg-terracotta transition-all flex items-center justify-center space-x-2 shadow-md">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span>Agregar a mi cotización</span>
+                    </button>
+                </div>
+            `;
+            productModal.classList.remove('hidden');
+            productModal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeProductModal() {
+            productModal.classList.add('hidden');
+            productModal.classList.remove('flex');
+        }
+
+        document.getElementById('close-product-modal').addEventListener('click', closeProductModal);
+        productModal.addEventListener('click', (e) => {
+            if (e.target === productModal) closeProductModal();
+        });
+
+        // Funciones del Carrito / Lista de Cotización
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2500);
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`${product.name} agregado`);
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+            const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+            if (totalItems > 0) {
+                cartBadge.textContent = totalItems;
+                cartBadge.classList.remove('hidden');
+            } else {
+                cartBadge.classList.add('hidden');
+            }
+
+            cartTotalEl.textContent = `$${totalPrice.toFixed(2)}`;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-sand/70 flex items-center justify-center text-charcoal-light">
+                            <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+                        </div>
+                        <p class="font-serif text-lg font-medium text-charcoal">Tu lista está vacía</p>
+                        <p class="text-xs text-charcoal-light max-w-[220px]">Explora el catálogo y agrega los productos que deseas personalizar.</p>
+                    </div>
+                `;
+            } else {
+                cartItemsContainer.innerHTML = cart.map(item => `
+                    <div class="bg-white rounded-2xl p-3.5 border border-sand flex items-center space-x-3 shadow-sm">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-sand/50">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-serif text-sm font-bold text-charcoal truncate">${item.name}</h4>
+                            <p class="text-xs text-terracotta font-medium">$${item.price.toFixed(2)} c/u</p>
+                            <div class="flex items-center space-x-2 mt-2">
+                                <button onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-cream border border-sand hover:border-terracotta flex items-center justify-center text-xs font-bold transition-colors">-</button>
+                                <span class="text-xs font-semibold w-5 text-center">${item.qty}</span>
+                                <button onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-cream border border-sand hover:border-terracotta flex items-center justify-center text-xs font-bold transition-colors">+</button>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <p class="text-sm font-bold text-charcoal">$${(item.price * item.qty).toFixed(2)}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        function openCart() {
+            cartOverlay.classList.remove('hidden');
+            cartSidebar.classList.remove('translate-x-full');
+        }
+
+        function closeCart() {
+            cartOverlay.classList.add('hidden');
+            cartSidebar.classList.add('translate-x-full');
+        }
+
+        document.getElementById('open-cart-btn').addEventListener('click', openCart);
+        document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+
+        // Enviar resumen por WhatsApp
+        document.getElementById('send-whatsapp-cart').addEventListener('click', () => {
+            if (cart.length === 0) {
+                showToast('Agrega al menos un producto primero');
+                return;
+            }
+            const notes = document.getElementById('cart-notes').value.trim();
+            let message = 'Hola *Ágape Creativo*! 👋 Me gustaría cotizar la siguiente lista de productos:%0A%0A';
+            cart.forEach(item => {
+                message += `• ${item.qty}x ${item.name} (Ref. $${(item.price * item.qty).toFixed(2)})%0A`;
+            });
+            const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            message += `%0A*Total estimado:* $${total.toFixed(2)}%0A`;
+            if (notes) {
+                message += `%0A*Notas de personalización:* ${encodeURIComponent(notes)}%0A`;
+            }
+            message += '%0A¡Quedo atento a su respuesta!';
+            window.open(`https://wa.me/584120000000?text=${message}`, '_blank');
+        });
+
+        // Formulario de contacto
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const product = document.getElementById('product-interest').value;
+            const msg = document.getElementById('message').value.trim();
+            const fullText = `Hola *Ágape Creativo*! Soy ${encodeURIComponent(name)}.%0AEstoy interesado en: *${encodeURIComponent(product)}*.%0A%0A${encodeURIComponent(msg)}`;
+            window.open(`https://wa.me/584120000000?text=${fullText}`, '_blank');
+        });
+
+        // Menú móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Inicialización
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
