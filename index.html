@@ -28,11 +28,10 @@
     }
 
     a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
+    img { display: block; max-width: 100%; border-radius: var(--radius); }
 
     .container { width: min(1140px, 92%); margin: 0 auto; }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -93,7 +92,6 @@
     .btn-wa { background: #1f7a4c; color: #fff; }
     .btn-wa:hover { background: #175d39; }
 
-    /* Hero */
     .hero { padding: 56px 0 40px; }
     .hero-grid {
       display: grid;
@@ -166,8 +164,6 @@
       width: 100%;
       height: 180px;
       object-fit: cover;
-      border-radius: 14px;
-      background: var(--surface-soft);
     }
     .hero-note {
       background: var(--surface-soft);
@@ -177,7 +173,6 @@
     .hero-note strong { display: block; margin-bottom: 4px; }
     .hero-note p { margin: 0; font-size: 0.92rem; }
 
-    /* Sections */
     section { padding: 56px 0; }
     .section-head { margin-bottom: 26px; }
     .section-head .eyebrow {
@@ -191,7 +186,6 @@
     .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 8px; }
     .section-head p { color: var(--muted); max-width: 65ch; }
 
-    /* Categories Strip */
     .categories-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -208,11 +202,9 @@
       width: 100%;
       height: 135px;
       object-fit: cover;
-      background: var(--surface-soft);
     }
     .cat-card div { padding: 12px; font-weight: 600; font-size: 0.94rem; }
 
-    /* Filters & Products */
     .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
     .filter-btn {
       padding: 8px 16px;
@@ -243,7 +235,6 @@
       width: 100%;
       height: 250px;
       object-fit: cover;
-      background: var(--surface-soft);
     }
     .product-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .product-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
@@ -252,7 +243,6 @@
     .meta-list { font-size: 0.87rem; color: var(--ink); }
     .product-actions { margin-top: auto; padding-top: 8px; }
 
-    /* Steps */
     .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .step-card {
       background: var(--surface);
@@ -262,7 +252,6 @@
     }
     .step-num { font-weight: 800; color: var(--accent-2); font-size: 1.1rem; margin-bottom: 8px; }
 
-    /* Team */
     .team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .team-card {
       background: var(--surface);
@@ -274,7 +263,6 @@
     .role { color: var(--accent-2); font-weight: 600; font-size: 0.92rem; margin-bottom: 8px; }
     .team-card p { color: var(--muted); font-size: 0.94rem; }
 
-    /* Contact */
     .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; }
     .info-box, form {
       background: var(--surface);
@@ -297,7 +285,6 @@
       font: inherit;
     }
 
-    /* Footer */
     footer {
       border-top: 1px solid var(--border);
       padding: 26px 0;
@@ -314,7 +301,6 @@
     }
     .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
 
-    /* Quote Drawer */
     .drawer-toggle {
       position: fixed;
       right: 20px;
@@ -377,7 +363,7 @@
   <header id="inicio">
     <div class="container nav">
       <a class="brand" href="#inicio">
-        <img class="brand-logo" src="assets/logo-agape.png" alt="Logo Ágape Creativo" />
+        <img class="brand-logo" src="5014788430696746475.jpg" alt="Logo Ágape Creativo" />
         <span>Ágape Creativo <small>Caracas • DTF &amp; Sublimación</small></span>
       </a>
       <nav>
@@ -394,12 +380,11 @@
   </header>
 
   <main>
-    <!-- Hero / Primera página -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
           <div class="badge-row">
-            <img class="hero-logo" src="assets/logo-agape.png" alt="Logo Ágape Creativo" />
+            <img class="hero-logo" src="5014788430696746475.jpg" alt="Logo Ágape Creativo" />
             <span class="pill">Hecho con amor en Caracas, Venezuela</span>
           </div>
           <h1>Convertimos tus ideas en detalles únicos</h1>
@@ -422,8 +407,8 @@
 
         <div class="hero-card">
           <div class="hero-collage">
-            <img src="assets/franela-dtf.jpg" alt="Franelas personalizadas en DTF" />
-            <img src="assets/taza-lisa.jpg" alt="Taza personalizada lisa" />
+            <img src="4.png" alt="Franela DTF Diseño 1" />
+            <img src="5.png" alt="Franela DTF Diseño 2" />
           </div>
           <div class="hero-note">
             <strong>Sublimación</strong>
@@ -433,35 +418,33 @@
       </div>
     </section>
 
-    <!-- Categorías visuales -->
     <section style="padding-top: 12px;">
       <div class="container">
         <div class="categories-grid">
           <a class="cat-card" href="#productos" onclick="filterProducts('franelas')">
-            <img src="assets/franela-dtf.jpg" alt="Franela DTF" />
+            <img src="6.png" alt="Franela DTF" />
             <div>Franela DTF</div>
           </a>
           <a class="cat-card" href="#productos" onclick="filterProducts('tazas')">
-            <img src="assets/sublimacion.jpg" alt="Sublimación" />
+            <img src="7.png" alt="Sublimación" />
             <div>Sublimación</div>
           </a>
           <a class="cat-card" href="#productos" onclick="filterProducts('todos')">
-            <img src="assets/detalles.jpg" alt="Detalles" />
+            <img src="16.png" alt="Detalles" />
             <div>Detalles</div>
           </a>
           <a class="cat-card" href="#productos" onclick="filterProducts('tazas')">
-            <img src="assets/taza-lisa.jpg" alt="Tazas" />
+            <img src="10.png" alt="Tazas" />
             <div>Tazas</div>
           </a>
           <a class="cat-card" href="#productos" onclick="filterProducts('totebags')">
-            <img src="assets/totebag-liso.jpg" alt="Tote Bags" />
+            <img src="11.png" alt="Tote Bags" />
             <div>Tote Bags</div>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Catálogo -->
     <section id="productos">
       <div class="container">
         <div class="section-head">
@@ -478,12 +461,11 @@
         </div>
 
         <div class="products-grid" id="products-grid">
-          <!-- Franela DTF -->
           <article class="product-card" data-category="franelas">
-            <img src="assets/franela-dtf.jpg" alt="Franela DTF personalizada" />
+            <img src="4.png" alt="Franela DTF Diseño 1" />
             <div class="product-body">
               <div class="product-top">
-                <h3>Franela DTF</h3>
+                <h3>Franela DTF - Diseño 1</h3>
                 <span class="price">Consultar</span>
               </div>
               <p class="product-desc">Estampado DTF de alta definición, ideal para diseños con propósito y marca personal.</p>
@@ -492,14 +474,139 @@
                 <strong>Disponibilidad:</strong> 5 disponibles
               </div>
               <div class="product-actions">
-                <button class="btn btn-primary" style="width:100%" onclick="addToQuote('Franela DTF (5 disp.)', 0)">Agregar a cotización</button>
+                <button class="btn btn-primary" style="width:100%" onclick="addToQuote('Franela DTF D1 (5 disp.)', 0)">Agregar a cotización</button>
               </div>
             </div>
           </article>
 
-          <!-- Taza personalizada -->
+          <article class="product-card" data-category="franelas">
+            <img src="5.png" alt="Franela DTF Diseño 2" />
+            <div class="product-body">
+              <div class="product-top">
+                <h3>Franela DTF - Diseño 2</h3>
+                <span class="price">Consultar</span>
+              </div>
+              <p class="product-desc">Estampado DTF de alta definición, ideal para diseños con propósito y marca personal.</p>
+              <div class="meta-list">
+                <strong>Colores:</strong> Negro, Blanco, Beige, Vinotinto, Marrón<br />
+                <strong>Disponibilidad:</strong> 5 disponibles
+              </div>
+              <div class="product-actions">
+                <button class="btn btn-primary" style="width:100%" onclick="addToQuote('Franela DTF D2 (5 disp.)', 0)">Agregar a cotización</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="franelas">
+            <img src="6.png" alt="Franela DTF Diseño 3" />
+            <div class="product-body">
+              <div class="product-top">
+                <h3>Franela DTF - Diseño 3</h3>
+                <span class="price">Consultar</span>
+              </div>
+              <p class="product-desc">Estampado DTF de alta definición, ideal para diseños con propósito y marca personal.</p>
+              <div class="meta-list">
+                <strong>Colores:</strong> Negro, Blanco, Beige, Vinotinto, Marrón<br />
+                <strong>Disponibilidad:</strong> 5 disponibles
+              </div>
+              <div class="product-actions">
+                <button class="btn btn-primary" style="width:100%" onclick="addToQuote('Franela DTF D3 (5 disp.)', 0)">Agregar a cotización</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="franelas">
+            <img src="7.png" alt="Franela DTF Diseño 4" />
+            <div class="product-body">
+              <div class="product-top">
+                <h3>Franela DTF - Diseño 4</h3>
+                <span class="price">Consultar</span>
+              </div>
+              <p class="product-desc">Estampado DTF de alta definición, ideal para diseños con propósito y marca personal.</p>
+              <div class="meta-list">
+                <strong>Colores:</strong> Negro, Blanco, Beige, Vinotinto, Marrón<br />
+                <strong>Disponibilidad:</strong> 5 disponibles
+              </div>
+              <div class="product-actions">
+                <button class="btn btn-primary" style="width:100%" onclick="addToQuote('Franela DTF D4 (5 disp.)', 0)">Agregar a cotización</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="franelas">
+            <img src="10.png" alt="Franela DTF Diseño 5" />
+            <div class="product-body">
+              <div class="product-top">
+                <h3>Franela DTF - Diseño 5</h3>
+                <span class="price">Consultar</span>
+              </div>
+              <p class="product-desc">Estampado DTF de alta definición, ideal para diseños con propósito y marca personal.</p>
+              <div class="meta-list">
+                <strong>Colores:</strong> Negro, Blanco, Beige, Vinotinto, Marrón<br />
+                <strong>Disponibilidad:</strong> 5 disponibles
+              </div>
+              <div class="product-actions">
+                <button class="btn btn-primary" style="width:100%" onclick="addToQuote('Franela DTF D5 (5 disp.)', 0)">Agregar a cotización</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="franelas">
+            <img src="11.png" alt="Franela DTF Diseño 6" />
+            <div class="product-body">
+              <div class="product-top">
+                <h3>Franela DTF - Diseño 6</h3>
+                <span class="price">Consultar</span>
+              </div>
+              <p class="product-desc">Estampado DTF de alta definición, ideal para diseños con propósito y marca personal.</p>
+              <div class="meta-list">
+                <strong>Colores:</strong> Negro, Blanco, Beige, Vinotinto, Marrón<br />
+                <strong>Disponibilidad:</strong> 5 disponibles
+              </div>
+              <div class="product-actions">
+                <button class="btn btn-primary" style="width:100%" onclick="addToQuote('Franela DTF D6 (5 disp.)', 0)">Agregar a cotización</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="franelas">
+            <img src="12.png" alt="Franela DTF Diseño 7" />
+            <div class="product-body">
+              <div class="product-top">
+                <h3>Franela DTF - Diseño 7</h3>
+                <span class="price">Consultar</span>
+              </div>
+              <p class="product-desc">Estampado DTF de alta definición, ideal para diseños con propósito y marca personal.</p>
+              <div class="meta-list">
+                <strong>Colores:</strong> Negro, Blanco, Beige, Vinotinto, Marrón<br />
+                <strong>Disponibilidad:</strong> 5 disponibles
+              </div>
+              <div class="product-actions">
+                <button class="btn btn-primary" style="width:100%" onclick="addToQuote('Franela DTF D7 (5 disp.)', 0)">Agregar a cotización</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="franelas">
+            <img src="13.png" alt="Franela DTF Diseño 8" />
+            <div class="product-body">
+              <div class="product-top">
+                <h3>Franela DTF - Diseño 8</h3>
+                <span class="price">Consultar</span>
+              </div>
+              <p class="product-desc">Estampado DTF de alta definición, ideal para diseños con propósito y marca personal.</p>
+              <div class="meta-list">
+                <strong>Colores:</strong> Negro, Blanco, Beige, Vinotinto, Marrón<br />
+                <strong>Disponibilidad:</strong> 5 disponibles
+              </div>
+              <div class="product-actions">
+                <button class="btn btn-primary" style="width:100%" onclick="addToQuote('Franela DTF D8 (5 disp.)', 0)">Agregar a cotización</button>
+              </div>
+            </div>
+          </article>
+
           <article class="product-card" data-category="tazas">
-            <img src="assets/taza-lisa.jpg" alt="Taza personalizada sin diseño" />
+            <img src="16.png" alt="Taza personalizada" />
             <div class="product-body">
               <div class="product-top">
                 <h3>Taza personalizada</h3>
@@ -514,29 +621,10 @@
               </div>
             </div>
           </article>
-
-          <!-- Tote Bag -->
-          <article class="product-card" data-category="totebags">
-            <img src="assets/totebag-liso.jpg" alt="Tote Bag lisa sin diseño" />
-            <div class="product-body">
-              <div class="product-top">
-                <h3>Tote Bag</h3>
-                <span class="price">$7.00 c/u</span>
-              </div>
-              <p class="product-desc">Bolsa reutilizable sin diseño previo, práctica para el día a día, compras o regalos.</p>
-              <div class="meta-list">
-                <strong>Presentación:</strong> Base lisa personalizable
-              </div>
-              <div class="product-actions">
-                <button class="btn btn-primary" style="width:100%" onclick="addToQuote('Tote Bag', 7)">Agregar a cotización</button>
-              </div>
-            </div>
-          </article>
         </div>
       </div>
     </section>
 
-    <!-- Cómo pedir -->
     <section id="como-pedir">
       <div class="container">
         <div class="section-head">
@@ -556,203 +644,4 @@
             <p style="color:var(--muted)">Preparamos una vista previa digital para confirmar que cada detalle te encante.</p>
           </div>
           <div class="step-card">
-            <div class="step-num">03</div>
-            <h3>Estampamos y entregamos</h3>
-            <p style="color:var(--muted)">Coordinamos entrega personal en Caracas o envío nacional.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sobre Nosotros -->
-    <section id="nosotros">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Sobre Nosotros</div>
-          <h2>El corazón detrás de Ágape Creativo</h2>
-          <p>Somos un equipo de Caracas unido por la creatividad y el amor a los pequeños detalles.</p>
-        </div>
-        <div class="team-grid">
-          <div class="team-card">
-            <h3>Andrea y Ange</h3>
-            <div class="role">Diseño, creatividad, atención y pedidos</div>
-            <p>Acompañan cada propuesta desde la idea inicial, cuidan la estética y atienden tus solicitudes.</p>
-          </div>
-          <div class="team-card">
-            <h3>Alejandro y Anderson</h3>
-            <div class="role">Operaciones y entregas</div>
-            <p>Coordinan la organización operativa, el empaque y la logística para que tu pedido llegue a tiempo.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contacto -->
-    <section id="contacto">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Contáctanos</div>
-          <h2>¿Tienes un proyecto o regalo en mente?</h2>
-          <p>Escríbenos para pedidos individuales, recuerdos de eventos o mercancía personalizada en Caracas.</p>
-        </div>
-        <div class="contact-grid">
-          <div class="info-box">
-            <div class="info-item">
-              <span>Ubicación</span>
-              <strong>Caracas, Venezuela (Entregas personales y envíos)</strong>
-            </div>
-            <div class="info-item">
-              <span>Instagram</span>
-              <a href="https://instagram.com/agapecreativo_" target="_blank" rel="noopener">@agapecreativo_</a>
-            </div>
-            <div class="info-item">
-              <span>WhatsApp Directo</span>
-              <a href="https://wa.me/584122082171?text=Hola%20%C3%81gape%20Creativo%2C%20quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener">0412 208 21 71</a>
-            </div>
-          </div>
-
-          <form onsubmit="sendFormToWhatsApp(event)">
-            <h3 style="margin-bottom:14px;">Consulta rápida</h3>
-            <label for="nombre">Tu Nombre</label>
-            <input id="nombre" type="text" required placeholder="Ej. Andrea" />
-
-            <label for="producto">Producto de interés</label>
-            <select id="producto">
-              <option value="Franela DTF">Franela DTF</option>
-              <option value="Taza personalizada ($6 c/u)">Taza personalizada ($6 c/u)</option>
-              <option value="Tote Bag">Tote Bag</option>
-              <option value="Varios / Pedido para evento">Varios / Pedido para evento</option>
-            </select>
-
-            <label for="mensaje">Cuéntanos tu idea</label>
-            <textarea id="mensaje" rows="3" placeholder="Color, cantidad, frase o fecha de entrega..."></textarea>
-
-            <button class="btn btn-wa" style="width:100%" type="submit">Enviar consulta por WhatsApp</button>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <span>Ágape Creativo • Caracas, Venezuela. Todos los derechos reservados.</span>
-      <div class="footer-links">
-        <a href="#inicio">Inicio</a>
-        <a href="#productos">Productos</a>
-        <a href="#como-pedir">Cómo pedir</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="https://instagram.com/agapecreativo_" target="_blank" rel="noopener">@agapecreativo_</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Lista de cotización -->
-  <button class="btn btn-primary drawer-toggle" onclick="toggleDrawer(true)">
-    Cotización (<span id="fab-count">0</span>)
-  </button>
-
-  <aside class="drawer" id="quote-drawer" aria-label="Lista de cotización">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <h3>Tu lista de cotización</h3>
-      <button class="btn btn-secondary" onclick="toggleDrawer(false)">Cerrar</button>
-    </div>
-    <div class="quote-items" id="quote-items"></div>
-    <textarea id="quote-notes" rows="2" placeholder="Notas de personalización (colores, tallas, etc.)"></textarea>
-    <div style="display:flex; justify-content:space-between; font-weight:700;">
-      <span>Total estimado (Ref.)</span>
-      <span id="quote-total">$0.00</span>
-    </div>
-    <small style="color:var(--muted)">* Los precios finales se confirman por WhatsApp según diseño y cantidad.</small>
-    <button class="btn btn-wa" onclick="sendQuoteWhatsApp()">Enviar resumen por WhatsApp</button>
-  </aside>
-
-  <div class="toast" id="toast">Producto agregado a tu lista</div>
-
-  <script>
-    const WA_NUMBER = '584122082171';
-    let quoteList = [];
-
-    function filterProducts(category) {
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.filter === category);
-      });
-      document.querySelectorAll('.product-card').forEach(card => {
-        card.style.display = (category === 'todos' || card.dataset.category === category) ? '' : 'none';
-      });
-    }
-
-    function addToQuote(name, price) {
-      const existing = quoteList.find(item => item.name === name);
-      if (existing) existing.qty += 1;
-      else quoteList.push({ name, price, qty: 1 });
-      renderQuote();
-      showToast(`${name} agregado a tu lista`);
-    }
-
-    function removeFromQuote(index) {
-      quoteList.splice(index, 1);
-      renderQuote();
-    }
-
-    function renderQuote() {
-      const container = document.getElementById('quote-items');
-      const totalEl = document.getElementById('quote-total');
-      const totalQty = quoteList.reduce((acc, i) => acc + i.qty, 0);
-      const totalPrice = quoteList.reduce((acc, i) => acc + (i.price * i.qty), 0);
-
-      document.getElementById('nav-count').textContent = totalQty;
-      document.getElementById('fab-count').textContent = totalQty;
-      totalEl.textContent = `$${totalPrice.toFixed(2)}`;
-
-      if (!quoteList.length) {
-        container.innerHTML = '<p style="color:var(--muted)">Aún no has agregado productos.</p>';
-        return;
-      }
-
-      container.innerHTML = quoteList.map((item, idx) => `
-        <div class="quote-item">
-          <div>
-            <strong>${item.name}</strong><br />
-            <small style="color:var(--muted)">Cantidad: ${item.qty}${item.price ? ` • $${(item.price * item.qty).toFixed(2)}` : ' • A consultar'}</small>
-          </div>
-          <button class="btn btn-secondary" onclick="removeFromQuote(${idx})">Quitar</button>
-        </div>
-      `).join('');
-    }
-
-    function toggleDrawer(open) {
-      document.getElementById('quote-drawer').classList.toggle('open', open);
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2200);
-    }
-
-    function sendFormToWhatsApp(e) {
-      e.preventDefault();
-      const nombre = document.getElementById('nombre').value.trim();
-      const producto = document.getElementById('producto').value;
-      const mensaje = document.getElementById('mensaje').value.trim();
-      const text = `Hola Ágape Creativo, soy ${nombre}. Me interesa: ${producto}. ${mensaje}`;
-      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-    }
-
-    function sendQuoteWhatsApp() {
-      if (!quoteList.length) {
-        showToast('Agrega al menos un producto');
-        return;
-      }
-      const notes = document.getElementById('quote-notes').value.trim();
-      const lines = quoteList.map(i => `- ${i.name} x${i.qty}`);
-      const text = `Hola Ágape Creativo, quiero cotizar:\n${lines.join('\n')}${notes ? `\nNotas: ${notes}` : ''}`;
-      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-    }
-
-    renderQuote();
-  </script>
-</body>
-</html>
+            <div class="step-num">03
